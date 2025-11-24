@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Nicholas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: #171346;
+            padding: 25px 20px; 
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px; 
+        }
+
+        .logo {
+            height: 60px; 
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 18px; 
+            font-weight: bold; 
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #6b779f;
+        }
+
+        section {
+            min-height: 70vh; 
+            padding: 100px 20px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem; 
+            font-family: Arial, sans-serif;
+        }
+
+        .section-title {
+            font-size: 3.2rem; 
+            margin-bottom: 25px; 
+            font-weight: bold; 
+        }
+
+        #home {
+            background-color: #6b779f;
+            flex-direction: row;
+            gap: 40px; 
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('apple.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+
+        #home > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .home-text {
+            color: #171346;
+        }
+
+        .home-text h1 {
+            font-size: 3.2rem; 
+            line-height: 1.2;
+        }
+
+        .hello {
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .home-text h2 {
+            font-family: Arial, sans-serif;
+            margin: 15px 0; 
+            font-size: 2.2rem; 
+            font-weight: bold; 
+        }
+
+        .home-text h3 {
+            font-family: Arial, sans-serif;
+            font-size: 1.6rem; 
+            font-weight: bold; 
+        }
+
+        .profile-img {
+            width: 240px; 
+            height: 240px; 
+            border-radius: 20px;
+            object-fit: cover;
+            border: 3px solid #171346; 
+        }
+
+        #about {
+            background-color: white;
+        }
+
+        #about .section-title {
+            color: #171346;
+            font-weight: bold; 
+        }
+
+        #about p {
+            color: black;
+            font-family: Arial, sans-serif;
+            max-width: 700px; 
+            line-height: 1.7; 
+            font-size: 1.3rem; 
+        }
+
+        #habilidades {
+            background-color: #f0f0f0;
+        }
+
+        #habilidades .section-title {
+            color: #171346;
+            font-weight: bold;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 900px;
+            margin-top: 20px;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 180px;
+            padding: 20px;
+            background-color: white;    
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #171346;
+        }
+
+        .skill-name {
+            font-family: Arial, sans-serif;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #171346;
+        }
+
+        #contatos {
+            background-color: white;
+        }
+
+        #contatos .section-title {
+            color: #171346;
+            font-weight: bold; 
+        }
+
+        .contacts-grid {
+            display: flex;
+            gap: 40px;
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px; 
+            transition: transform 0.3s ease; 
+        }
+
+        .contact-icon:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            background-color: #6b779f;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            height: 40px;
+        }
+
+        .footer-text {
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            #home {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                gap: 10px;
+            }
+            
+            nav a {
+                font-size: 16px; 
+            }
+            
+            .home-text h1 {
+                font-size: 2.5rem; 
+            }
+            
+            .section-title {
+                font-size: 2.5rem; 
+            }
+            
+            section {
+                min-height: 60vh; 
+                padding: 100px 20px 30px; 
+            }
+            
+            .profile-img {
+                width: 200px; 
+                height: 200px; 
+            }
+            
+            .contacts-grid {
+                gap: 25px;
+            }
+            
+            .contact-icon {
+                width: 65px; 
+                height: 65px;
+            }
+            
+            .skills-container {
+                gap: 20px;
+            }
+            
+            .skill-item {
+                width: 140px;
+                padding: 15px;
+            }
+            
+            .skill-icon {
+                font-size: 2.8rem;
+            }
+            
+            footer {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            section {
+                padding: 100px 50px 50px;
+            }
+            
+            .section-title {
+                font-size: 3.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="sinapse.png" alt="Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="#home" class="botao">Home</a></li>
+                <li><a href="#about" class="botao">About</a></li>
+                <li><a href="#habilidades" class="botao">Habilidades</a></li>
+                <li><a href="#contatos" class="botao">Contatos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="home-text">
+            <h1><span class="hello">hello.</span> olá. hola.</h1>
+            <h2>Nicholas Gabriel</h2>
+            <h3>UI, Hardware</h3>
+        </div>
+        <img src="euxd.jpg" alt="Foto de Nicholas" class="profile-img">
+    </section>
+
+    <section id="about">
+        <h1 class="section-title">about</h1>
+        <p>
+            Nasci nos Estados Unidos, em Michigan, na cidade de Niles em 2009. Sempre tive interesse na área de tecnologia, 
+            como design, UI e hardware. Quando era criança, "dissecava" os computadores para ver 
+            os componentes e sempre me perguntava o que faziam. Recentemente eu descobri que gosto 
+            muito de fazer logos de empresas fictícias que faço e design de websites/software.
+            É um gosto estranho.
+        </p>
+    </section>
+
+    <section id="habilidades">
+        <h1 class="section-title">habilities</h1>
+        <div class="skills-container">
+            <div class="skill-item">
+                <i class="fas fa-palette skill-icon" style="color: #6b779f"></i>
+                <span class="skill-name">UI e Design</span>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-microchip skill-icon" style="color: #6b779f"></i>
+                <span class="skill-name">Hardware</span>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-video skill-icon" style="color: #6b779f"></i>
+                <span class="skill-name">Edição de Vídeo</span>
+            </div>
+            <div class="skill-item">
+                <i class="fas fa-pencil-alt skill-icon" style="color: #6b779f"></i>
+                <span class="skill-name">Desenhos</span>
+            </div>
+            <div class="skill-item">
+                <i class="fab fa-html5 skill-icon" style="color: #6b779f"></i>
+                <span class="skill-name">HTML</span>
+            </div>
+    </section>
+
+    <section id="contatos">
+        <h1 class="section-title">contacts</h1>
+        <div class="contacts-grid">
+            <a href="https://github.com/eliolisauce" target="_blank">   
+                <img src="github-logo.png" alt="GitHub" class="contact-icon">
+            </a>
+            
+            <a href="https://wa.me/qr/NTC244COKI4EN1" target="_blank">
+                <img src="whatsapp.png" alt="WhatsApp" class="contact-icon">
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <img src="sinapse.png" alt="Logo" class="footer-logo">
+        <p class="footer-text">Nicholas Gabriel © 2025. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
